@@ -96,7 +96,7 @@
 ```
 
 3. Right-click the cell → **Convert to Column Formula**.
-4. Use this as a flag for manual review because native-only Smartsheet does not reliably move a different matching row automatically.
+4. When the formula evaluates to **Archive**, the automation in Step 10 will automatically move that row to a separate Archive sheet.
 
 ---
 
@@ -114,26 +114,27 @@
 
 ---
 
-## Step 10 — Manually move the older row into the hidden group
+## Step 10 — Create the automation that moves the older In Use row to the Archive sheet
 
-1. In the left panel, click the **+** button and create a **Report** from Sheet 1.
-2. Add a filter: **Move to Hidden Group** is equal to **Archive**.
-3. Use this report as your cleanup list for older In Use rows that should be tucked away.
-4. When a matching On Hand submission arrives, open the report.
-5. Find the older In Use row for that same employee.
-6. Go back to Sheet 1, locate that row, and drag it into the hidden grouped section under the **Hidden Archive Rows** parent row.
-7. Indent it if needed so it stays inside the collapsed group.
-8. Collapse the parent row again after moving the old row into place.
+> **Important:** Create a separate **Archive** sheet first. Give it the same column names as Sheet 1 so moved rows keep their data intact.
+
+1. In Sheet 1, click **Automation** in the top menu bar.
+2. Click **Create Workflow** (or **Create a workflow from scratch** if prompted with templates).
+3. **Trigger:** Set to **When rows are changed**.
+4. **Condition:** Column **Move to Hidden Group** — is equal to — **Archive**.
+5. **Action:** Select **Move rows**. Choose the **Archive** sheet as the destination.
+6. Save the workflow and give it a clear name like **Move Older In Use Rows to Archive**.
+7. Confirm that when an older In Use row is flagged **Archive**, it disappears from Sheet 1 and appears in the Archive sheet automatically.
 
 ---
 
-## Step 11 — Add an alert so you know cleanup is needed
+## Step 11 — (Optional) Add an alert so you know a row was archived
 
 1. In Sheet 1, click **Automation** in the top menu bar → **Create Workflow**.
 2. **Trigger:** Set to **When rows are changed**.
 3. **Condition:** Column **Move to Hidden Group** — is equal to — **Archive**.
-4. **Action:** Select **Send an alert** (under Notifications). Choose yourself or the person responsible for sheet cleanup as the recipient.
-5. Use a clear message such as: **Older In Use row needs to be moved into hidden archive group**.
+4. **Action:** Select **Send an alert** (under Notifications). Choose yourself or the person responsible as the recipient.
+5. Use a clear message such as: **An older In Use row was automatically moved to the Archive sheet**.
 6. Save the workflow.
 
 ---
@@ -143,9 +144,9 @@
 1. Submit a form entry with **Request Type** set to **In Use** for one employee.
 2. Submit another form entry for that same employee with **Request Type** set to **On Hand**.
 3. Confirm the new On Hand row is copied into Sheet 2.
-4. Confirm the older In Use row is flagged with **Archive** in the helper column and appears in the cleanup report.
-5. Move that older row into the hidden grouped section in Sheet 1.
-6. Collapse the hidden group and confirm the sheet now looks clean during normal use.
+4. Confirm the older In Use row is flagged with **Archive** and is automatically moved to the Archive sheet.
+5. Open the Archive sheet and verify the older row arrived with all its data.
+6. Confirm Sheet 1 now only shows the newer On Hand row for that employee.
 
 ---
 
@@ -166,6 +167,7 @@
 ## Step 14 — Know the limitations of the native-only version
 
 - This native-only method can automatically **copy** the new On Hand row to Sheet 2.
-- This native-only method **cannot** automatically find and move a different older row without Bridge or Power Automate.
-- The hidden grouped section is the simplest beginner-friendly way to keep old rows out of the way without deleting them.
-- Use **Bridge** or **Power Automate** later if you want the older matching row moved automatically too.
+- This native-only method can automatically **move** the older In Use row to the Archive sheet.
+- Once the older row is moved out of Sheet 1, the Employee Count for the remaining row drops back to 1. This is expected and means the helper flags reset to blank, ready for the next duplicate.
+- If both automations (Copy and Move) need to fire at the same time, Smartsheet processes them in the order they were created. Create the **Copy** workflow (Step 9) before the **Move** workflow (Step 10) so the On Hand row is copied to Sheet 2 first.
+- Use **Bridge** or **Power Automate** if you need more complex sequencing or conditional logic beyond what native automations support.
